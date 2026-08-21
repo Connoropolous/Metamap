@@ -56,6 +56,19 @@ imgArray['Tool'] = new Image(); imgArray['Tool'].src = '/assets/tool.png';
 imgArray['Trajectory'] = new Image(); imgArray['Trajectory'].src = '/assets/trajectory.png';
 imgArray['Action'] = new Image(); imgArray['Action'].src = '/assets/action.png';
 imgArray['Activity'] = new Image(); imgArray['Activity'].src = '/assets/activity.png';
+// Append a newly created topic to the synapse creation lists.
+// This has to work even when the lists start out empty; otherwise, on a map
+// that has no topics yet, the newly created topics never make it into the
+// lists and no synapse can be created until the page is reloaded.
+function appendTopicToLists(id, name) {
+  var lists = document.querySelectorAll('select.synapse-topic-list');
+  for (var i = 0; i < lists.length; i++) {
+    var option = document.createElement('option');
+    option.value = id;
+    option.text = name;
+    lists[i].appendChild(option);
+  }
+}
 
 function init(){
   // init custom node type 
